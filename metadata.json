@@ -1,0 +1,5 @@
+{
+  "name": "Qingying Optical Dashboard",
+  "description": "A dashboard application for Qingying Optical to manage student vision data and inspections.",
+  "requestFramePermissions": []
+}
