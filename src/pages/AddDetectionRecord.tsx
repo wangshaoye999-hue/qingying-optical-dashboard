@@ -1,5 +1,5 @@
 import { ArrowLeft, MoreVertical, Loader2 } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { studentService } from '../services/studentService';
 
@@ -109,47 +109,23 @@ export default function AddDetectionRecord() {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">左眼裸眼视力</label>
-                <select 
+                <input 
+                  type="text" 
+                  placeholder="如: 5.0"
                   value={formData.va_left}
                   onChange={e => setFormData({...formData, va_left: e.target.value})}
                   className="w-full rounded-xl border-slate-100 bg-slate-50 py-3.5 px-4 text-sm text-slate-900"
-                >
-                  <option>4.0</option>
-                  <option>4.1</option>
-                  <option>4.2</option>
-                  <option>4.3</option>
-                  <option>4.4</option>
-                  <option>4.5</option>
-                  <option>4.6</option>
-                  <option>4.7</option>
-                  <option>4.8</option>
-                  <option>4.9</option>
-                  <option>5.0</option>
-                  <option>5.1</option>
-                  <option>5.2</option>
-                </select>
+                />
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">右眼裸眼视力</label>
-                <select 
+                <input 
+                  type="text" 
+                  placeholder="如: 4.9"
                   value={formData.va_right}
                   onChange={e => setFormData({...formData, va_right: e.target.value})}
                   className="w-full rounded-xl border-slate-100 bg-slate-50 py-3.5 px-4 text-sm text-slate-900"
-                >
-                  <option>4.0</option>
-                  <option>4.1</option>
-                  <option>4.2</option>
-                  <option>4.3</option>
-                  <option>4.4</option>
-                  <option>4.5</option>
-                  <option>4.6</option>
-                  <option>4.7</option>
-                  <option>4.8</option>
-                  <option>4.9</option>
-                  <option>5.0</option>
-                  <option>5.1</option>
-                  <option>5.2</option>
-                </select>
+                />
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">左眼戴镜度数</label>

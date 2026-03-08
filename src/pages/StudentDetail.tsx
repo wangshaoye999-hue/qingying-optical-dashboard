@@ -6,8 +6,8 @@ import { studentService } from '../services/studentService';
 export default function StudentDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [isFavorite, setIsFavorite] = useState(false);
   const [student, setStudent] = useState<any>(null);
+  const [isFavorite, setIsFavorite] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -21,10 +21,23 @@ export default function StudentDetail() {
       setLoading(true);
       const data = await studentService.getStudentById(studentId);
       setStudent(data);
+      setIsFavorite(data.is_favorite || false);
     } catch (error) {
       console.error('Failed to fetch student details:', error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const toggleFavorite = async () => {
+    if (!student?.id) return;
+    try {
+      const newStatus = !isFavorite;
+      await studentService.toggleFavorite(student.id, newStatus);
+      setIsFavorite(newStatus);
+    } catch (error: any) {
+      console.error('Failed to toggle favorite:', error);
+      alert('操作失败: ' + (error.message || '未知错误') + '\n请确保已在数据库中运行了添加 is_favorite 列的 SQL。');
     }
   };
 
@@ -57,7 +70,7 @@ export default function StudentDetail() {
         </button>
         <h1 className="text-lg font-bold ml-2 flex-1 text-center">学员详情</h1>
         <button 
-          onClick={() => setIsFavorite(!isFavorite)}
+          onClick={toggleFavorite}
           className={`p-2 hover:bg-slate-100 rounded-full transition-colors ${isFavorite ? 'text-yellow-400' : 'text-slate-400 hover:text-yellow-400'}`}
         >
           <Star size={20} fill={isFavorite ? "currentColor" : "none"} />

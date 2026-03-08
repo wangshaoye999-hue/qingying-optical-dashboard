@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS students (
   grade text,
   is_first_glasses boolean DEFAULT false,
   has_pupil_dilation boolean DEFAULT false,
+  is_favorite boolean DEFAULT false,
   created_at timestamp with time zone DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 

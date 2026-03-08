@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Search, ChevronRight, Calendar, Plus, UserPlus, FileUp, Loader2 } from 'lucide-react';
+import { Search, ChevronRight, Calendar, Plus, UserPlus, FileUp, Loader2, Download } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { studentService, Student } from '../services/studentService';
+import * as XLSX from 'xlsx';
 
 export default function StudentList() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -24,6 +25,26 @@ export default function StudentList() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const exportToExcel = () => {
+    const exportData = students.map(s => ({
+      '姓名': s.name,
+      '性别': s.gender,
+      '出生年份': s.birth_year,
+      '手机号': s.phone,
+      '学校': s.school,
+      '班级': s.grade,
+      '是否初次配镜': s.is_first_glasses ? '是' : '否',
+      '是否散瞳史': s.has_pupil_dilation ? '是' : '否',
+      '建档日期': s.created_at ? new Date(s.created_at).toLocaleDateString() : ''
+    }));
+
+    const ws = XLSX.utils.json_to_sheet(exportData);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, '学员名单');
+    XLSX.writeFile(wb, `学员名单_${new Date().toISOString().split('T')[0]}.xlsx`);
+    setIsDropdownOpen(false);
   };
 
   return (
@@ -52,6 +73,13 @@ export default function StudentList() {
               >
                 <FileUp size={18} className="text-blue-600" />
                 <span className="text-sm font-medium">学员批量导入</span>
+              </button>
+              <button 
+                onClick={exportToExcel}
+                className="flex items-center gap-3 px-5 py-3 hover:bg-slate-50 w-full text-left text-slate-700 border-t border-slate-50 mt-1"
+              >
+                <Download size={18} className="text-emerald-600" />
+                <span className="text-sm font-medium">导出学员名单</span>
               </button>
             </div>
           )}
